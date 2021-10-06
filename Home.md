@@ -8,6 +8,7 @@ Firebase-IncrementalGame
 | 06/10/2021 | 0.0 | Willson | Initial Document |
 | 06/10/2021 | 0.1 | Willson | Introduction & Technical Overview |
 | 06/10/2021 | 0.2 | Willson | Table of content, Technical feature, design, administrative data |
+| 06/10/2021 | 0.3 | Willson | Class diagram & Activity diagram |
 
 # Table of contents
 * [Content Version History](#contentVer)
@@ -111,9 +112,11 @@ Pada game, player dapat melanjutkan bermain gamenya secara online.
 # 4. Technical Design
 ## 4.1. Class Diagram
 Diagram class yang digunakan dalam game adalah sebagai berikut.
+* [ClassDiagram](https://github.com/willsongan/Firebase-IncrementalGame/blob/main/ClassDiagram.jpg)
 
 ## 4.2. Activity Diagram
 Diagram aktivitas untuk menggambarkan alur permainan dalam Firebase-IncrementalGame adalah sebagai berikut.
+* [ActivityDiagram](https://github.com/willsongan/Firebase-IncrementalGame/blob/main/ActivityDiagram.png)
 
 # 5. Administrative Data
 menggunakan firebase service.
