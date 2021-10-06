@@ -7,6 +7,7 @@ Firebase-IncrementalGame
 | ---------- | --- | ------ | ------- |
 | 06/10/2021 | 0.0 | Willson | Initial Document |
 | 06/10/2021 | 0.1 | Willson | Introduction & Technical Overview |
+| 06/10/2021 | 0.2 | Willson | Table of content, Technical feature, design, administrative data |
 
 # Table of contents
 * [Content Version History](#contentVer)
@@ -19,7 +20,17 @@ Firebase-IncrementalGame
   * [2.3. Engines & Middleware](#engine)
   * [2.4. File Format](#format)
   * [2.5. Technical Code](#techCode)
-    * [2.5.1. Technical Specification](#techSpec)
+* [3. Technical Feature](#techFeature)
+  * [3.1. Auto-Collect System](#f1)
+  * [3.2. Upgrade Level](#f2)
+  * [3.3. Unlock Resources](#f3)
+  * [3.4. Achievement](#f4)
+  * [3.5. Load from Local](#f5)
+  * [3.6. Load from Cloud (Firebase)](#f6)
+* [4. Technical Design](#techDesign)
+* [5. Administrative Data](#adminData)
+* [6. Reusable Codes](#reCode)
+* [7. Other Notes](#etc)
 
 # 1. Introduction <a name="intro"></a>
 Firebase-IncrementalGame adalah sebuah idle-clicker game dimana player mendapatkan koin dengan hanya meng-click/tap ataupun hanya dengan meninggalkannya. Player juga dapat menaikkan koin yang didapatkan per klik/tap atapun per detik dengan meng-upgrade resources yang ada. Pada game ini diimplementasikan firebase sehingga data game player dapat disimpan secara cloud / online
@@ -52,42 +63,60 @@ RAM: 512MB
 Game ini akan dibuat menggunakan Unity2D game engine.
 
 ## 2.4. File Format <a name="format"></a>
+|  |  |  |
+| --- | --- | --- |
 | Assets | .png | image used in game |
 | Code script | .cs | game script |
 
 
 ## 2.5. Technical Code <a name="techCode"></a>
-### 2.5.1. Technical Specification <a name="techSpec"></a>
-| **platform** | Android Mobile |
+### 2.5.1. Technical Specification
+|  |  |
+| --- | --- |
+| **Platform** | Android Mobile |
 | **Programming Language** | C# |
 
-# 3. Technical Feature
-## 3.1. Fitur A
+# 3. Technical Feature <a name="techFeature"></a>
+## 3.1. Auto-Collect System <a name="f1"></a>
+Pada game, coin akan didapatkan secara otomatis atau dengan kata lain secara *idle*.
 ### 3.1.1. Solution 1
 ### 3.1.2. Solution 2
 ### 3.1.3. Selected Implementation
-## 3.2. Fitur B
+## 3.2. Upgrade Level <a name="f2"></a>
+Pada game, player dapat mengupgrade resources yang akan menaikkan banyak coin yang akan didapatkan per klik/tap ataupun waktu.
 ### 3.2.1. Solution 1
 ### 3.2.2. Solution 2
 ### 3.2.3. Selected Implementation
-
+## 3.3. Unlock Resources <a name="f3"></a>
+Pada game, player dapat meng-unlock resources lain setelah membayar biaya unlocknya. setelah meng-unlock suatu resource, resource lain akan muncul.
+### 3.3.1. Solution 1
+### 3.3.2. Solution 2
+### 3.3.3. Selected Implementation
+## 3.4. Achievement <a name="f4"></a>
+Pada game, player akan mendapatkan achievement setiap kali meng-unlock resources.
+### 3.4.1. Solution 1
+### 3.4.2. Solution 2
+### 3.4.3. Selected Implementation
+## 3.5. Load From Local <a name="f5"></a>
+Pada game, player dapat melanjutkan bermain gamenya secara offline.
+### 3.5.1. Solution 1
+### 3.5.2. Solution 2
+### 3.5.3. Selected Implementation
+## 3.6. Load From Cloud (Firebase) <a name="f6"></a>
+Pada game, player dapat melanjutkan bermain gamenya secara online.
+### 3.6.1. Solution 1
+### 3.6.2. Solution 2
+### 3.6.3. Selected Implementation 
 
 # 4. Technical Design
 ## 4.1. Class Diagram
 Diagram class yang digunakan dalam game adalah sebagai berikut.
 
 ## 4.2. Activity Diagram
-Diagram aktivitas untuk menggambarkan alur permianan dalam Firebase-IncrementalGame adalah sebagai berikut.
+Diagram aktivitas untuk menggambarkan alur permainan dalam Firebase-IncrementalGame adalah sebagai berikut.
 
 # 5. Administrative Data
-## 5.1. Server
-
-
-## 5.2. Database
-
-
-## 5.3. Other
-
+menggunakan firebase service.
 
 # 6. Reusable Codes
 Dokumentasikan seluruh reusable code dalam project bila ada
