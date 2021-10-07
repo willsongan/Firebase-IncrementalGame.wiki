@@ -9,6 +9,7 @@ Firebase-IncrementalGame
 | 06/10/2021 | 0.1 | Willson | Introduction & Technical Overview |
 | 06/10/2021 | 0.2 | Willson | Table of content, Technical feature, design, administrative data |
 | 06/10/2021 | 0.3 | Willson | Class diagram & Activity diagram |
+| 07/10/2021 | 0.4 | Willson | Final edit |
 
 # Table of contents
 * [Content Version History](#contentVer)
@@ -50,7 +51,7 @@ Pada game ini akan diimplementasikan fitur=fitur sebagai berikut
 
 # 2. Technical Overview <a name="techOverview"></a>
 ## 2.1. Target System Requirements <a name="sysRequirement"></a>
-Platform/OS : Android 4.1 API level 29
+Platform/OS : Android 4.1 API level 16
 RAM: 512MB
 
 ## 2.2. Tools Used <a name="toolsUsed"></a>
@@ -80,34 +81,53 @@ Game ini akan dibuat menggunakan Unity2D game engine.
 # 3. Technical Feature <a name="techFeature"></a>
 ## 3.1. Auto-Collect System <a name="f1"></a>
 Pada game, coin akan didapatkan secara otomatis atau dengan kata lain secara *idle*.
-### 3.1.1. Solution 1
-### 3.1.2. Solution 2
-### 3.1.3. Selected Implementation
+### 3.1.1. Solution 1 - Menggunakan update method Unity dalam object GameManager
+Pada update unity dalam object GameManager akan memanggil method yang memberi koin pada player per frame.
+### 3.1.2. Selected Implementation
+implementasi yang digunakan adalah menggunakan update method Unity pada object GameManager untuk mengatur koin yang didapatkan selama idle karena scope fitur ini sangat sederhana untuk dibuat.
+
 ## 3.2. Upgrade Level <a name="f2"></a>
 Pada game, player dapat mengupgrade resources yang akan menaikkan banyak coin yang akan didapatkan per klik/tap ataupun waktu.
-### 3.2.1. Solution 1
-### 3.2.2. Solution 2
+### 3.2.1. Solution 1 - Menambahkan fitur upgrade level pada object GameManager
+Object gamemanager akan ditambahkan fungsionalitas untuk upgrade level resources dan langsung menambahkan koin yang didapatkan
+### 3.2.2. Solution 2 - Membuat object untuk mengatur upgrade level
+Membuat object baru untuk mentrack level resources dan mengupgrade level dan koin yang didapatkan pada gameManager
 ### 3.2.3. Selected Implementation
+Menambahkan fitur upgrade level pada object GameManager karena resources sudah langsung diatur oleh gameManager dan tidak perlu membuat game object yang berbeda. Fitur upgrade level juga bersifat statis dan tidak ada yang perlu diatur.
+
 ## 3.3. Unlock Resources <a name="f3"></a>
 Pada game, player dapat meng-unlock resources lain setelah membayar biaya unlocknya. setelah meng-unlock suatu resource, resource lain akan muncul.
-### 3.3.1. Solution 1
-### 3.3.2. Solution 2
+### 3.3.1. Solution 1 - Membuat fitur unlock resources pada object GameManager
+Object gamemanager akan ditambahkan fitur untuk menampung jenis resources dan fitur untuk mengunlock resources ketika resources sebelumnya telah diunlock
+### 3.3.2. Solution 2 - Membuat object untuk mengatur unlock resources
+membuat object baru untuk mengatur resources, jenis resources, dan fitur unlock resources.
 ### 3.3.3. Selected Implementation
+Implementasi menggunakan fitur unlock resources pada object gameManager karena pada game ini fitur lain menggunakan singleton pattern.
+
 ## 3.4. Achievement <a name="f4"></a>
 Pada game, player akan mendapatkan achievement setiap kali meng-unlock resources.
-### 3.4.1. Solution 1
-### 3.4.2. Solution 2
+### 3.4.1. Solution 1 - Membuat fitur achievement pada object GameManager
+Object gamemanager akan ditambahkan fitur achievement yang didapatkan setiap resources di unlock oleh player.
+### 3.4.2. Solution 2 - Membuat object untuk mengatur achievement
+Membuat object baru untuk mengatur fitur achievement yang akan mendengarkan gameManager ketika suatu resource diunlock.
 ### 3.4.3. Selected Implementation
+Implementasi menggunakan fitur achievement pada object gameManager karena pada game ini menggunakan singleton pattern.
+
 ## 3.5. Load From Local <a name="f5"></a>
 Pada game, player dapat melanjutkan bermain gamenya secara offline.
-### 3.5.1. Solution 1
-### 3.5.2. Solution 2
+### 3.5.1. Solution 1 - Menggunakan playerprefs unity
+menggunakan playerprefs yang berupa kelas yang menyimpan preferensi Pemain di antara sesi permainan. playerprefs menyimpan nilai string, float, dan integer ke dalam registery platform pengguna.
+### 3.5.2. Solution 2 - Menggunakan JSON serialisable Scriptable Object
+karena data pada scriptable object tidak dapat diubah setelah dibuild, maka diperlukan serialisation dalam bentuk JSON untuk save/load data pemain.
 ### 3.5.3. Selected Implementation
+implementasi menggunakan playerprefs unity untuk menyimpan preferensi dan data pemain karena json serialisable scriptable object tidak melakukan auto-save.
+
 ## 3.6. Load From Cloud (Firebase) <a name="f6"></a>
 Pada game, player dapat melanjutkan bermain gamenya secara online.
-### 3.6.1. Solution 1
-### 3.6.2. Solution 2
+### 3.6.1. Solution 1 - menggunakan firebase
+menggunakan firebase storage untuk save/load data player secara online.
 ### 3.6.3. Selected Implementation 
+implementais menggunakan firebase untuk save/load data player secara online karena servis firebase gratis, tidak ada limitasi waktu dan lebih dari cukup untuk scope game ini.
 
 # 4. Technical Design
 ## 4.1. Class Diagram
