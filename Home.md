@@ -10,6 +10,7 @@ Firebase-IncrementalGame
 | 06/10/2021 | 0.2 | Willson | Table of content, Technical feature, design, administrative data |
 | 06/10/2021 | 0.3 | Willson | Class diagram & Activity diagram |
 | 07/10/2021 | 0.4 | Willson | Final edit |
+| 29/10/2021 | 0.5 | Willson | Fix activity diagram & administrative data |
 
 # Table of contents
 * [Content Version History](#contentVer)
@@ -30,9 +31,11 @@ Firebase-IncrementalGame
   * [3.5. Load from Local](#f5)
   * [3.6. Load from Cloud (Firebase)](#f6)
 * [4. Technical Design](#techDesign)
+  * [4.1. Class Diagram](#classDiag)
+  * [4.2. Activity Diagram](#actDiag)
 * [5. Administrative Data](#adminData)
-* [6. Reusable Codes](#reCode)
-* [7. Other Notes](#etc)
+  * [5.1. Firebase Service](#ad1)
+  * [5.2. Firebase Data](#ad2)
 
 # 1. Introduction <a name="intro"></a>
 Firebase-IncrementalGame adalah sebuah idle-clicker game dimana player mendapatkan koin dengan hanya meng-click/tap ataupun hanya dengan meninggalkannya. Player juga dapat menaikkan koin yang didapatkan per klik/tap atapun per detik dengan meng-upgrade resources yang ada. Pada game ini diimplementasikan firebase sehingga data game player dapat disimpan secara cloud / online
@@ -129,22 +132,22 @@ menggunakan firebase storage untuk save/load data player secara online.
 ### 3.6.3. Selected Implementation 
 implementais menggunakan firebase untuk save/load data player secara online karena servis firebase gratis, tidak ada limitasi waktu dan lebih dari cukup untuk scope game ini.
 
-# 4. Technical Design
-## 4.1. Class Diagram
+# 4. Technical Design <a name="techDesign"></a>
+## 4.1. Class Diagram <a name="classDiag"></a>
 Diagram class yang digunakan dalam game adalah sebagai berikut.
-* [ClassDiagram](https://github.com/willsongan/Firebase-IncrementalGame/blob/main/ClassDiagram.jpg)
+![ClassDiagram](https://github.com/willsongan/Firebase-IncrementalGame/blob/main/ClassDiagram.jpg)
 
-## 4.2. Activity Diagram
+## 4.2. Activity Diagram <a name="actDiag"></a>
 Diagram aktivitas untuk menggambarkan alur permainan dalam Firebase-IncrementalGame adalah sebagai berikut.
-* [ActivityDiagram](https://github.com/willsongan/Firebase-IncrementalGame/blob/main/ActivityDiagram.png)
+![ActivityDiagram](https://github.com/willsongan/Firebase-IncrementalGame/blob/main/ActivityDiagram.jpg)
 
-# 5. Administrative Data
-menggunakan firebase service.
-
-# 6. Reusable Codes
-Dokumentasikan seluruh reusable code dalam project bila ada
-
-## 6.1. Modul A
-### 6.1.1. Description
-### 6.1.2. How To Use
-# 7. Other Notes
+# 5. Administrative Data <a name="adminData"></a>
+## 5.1 Firebase Service <a name="ad1"></a>
+menggunakan google firebase service
+## 5.2 Firebase Data <a name="ad2"></a>
+|  |  |
+| --- | --- |
+| Storage Type | Firebase Storage |
+| Storage Bucket | gs://dilo---incremental-game-8893e.appspot.com/ |
+| Project ID | dilo---incremental-game-8893e |
+| Project Number | 735783949669 |
